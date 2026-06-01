@@ -8,6 +8,7 @@ import {
 } from "../utils/blindGenerator";
 import { formatTime } from "../utils/segments";
 import { LanguageSelect } from "./LanguageSelect";
+import { ThemeToggle } from "./ThemeToggle";
 import { NumericInput } from "./NumericInput";
 
 type BatchForm = {
@@ -106,6 +107,7 @@ export function SettingsScreen() {
           {t("backToGame")}
         </button>
         <div className="settings-header__right">
+          <ThemeToggle />
           <LanguageSelect />
           <span className="settings-session-hint">{sessionHint}</span>
         </div>

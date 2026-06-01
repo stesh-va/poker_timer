@@ -2,6 +2,8 @@ import type { TranslationKey } from "./en";
 
 export const ru: Record<TranslationKey, string> = {
   appTitle: "Покер-таймер",
+  themeLight: "Светлая тема",
+  themeDark: "Тёмная тема",
   language: "Язык",
   invalidBlinds: "Большой блайнд должен быть не меньше малого.",
   langRu: "Русский",
@@ -35,6 +37,7 @@ export const ru: Record<TranslationKey, string> = {
 
   hotkeys:
     "Пробел — пауза · ← → — предыдущий / следующий сегмент · F — полный экран",
+  hotkeysShort: "Пробел · ← → · F",
 
   backToGame: "← К игре",
   timerIdle: "Таймер не запущен",

@@ -1,5 +1,7 @@
 export const en = {
   appTitle: "Poker Timer",
+  themeLight: "Light theme",
+  themeDark: "Dark theme",
   language: "Language",
   invalidBlinds: "Big blind must be greater than or equal to small blind.",
   langRu: "Русский",
@@ -32,6 +34,7 @@ export const en = {
     "Restore factory default structure and generator settings?",
 
   hotkeys: "Space — pause · ← → — previous / next segment · F — fullscreen",
+  hotkeysShort: "Space · ← → · F",
 
   backToGame: "← Back to game",
   timerIdle: "Timer idle",

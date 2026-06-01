@@ -2,9 +2,22 @@ import { useState } from "react";
 import type { BatchGeneratorOptions, Segment } from "../types";
 import { useTournament } from "../context/TournamentContext";
 import { useI18n } from "../i18n/I18nContext";
-import { DEFAULT_GENERATOR_OPTIONS } from "../utils/blindGenerator";
+import {
+  DEFAULT_GENERATOR_OPTIONS,
+  validateBlindPair,
+} from "../utils/blindGenerator";
 import { formatTime } from "../utils/segments";
 import { LanguageSelect } from "./LanguageSelect";
+import { NumericInput } from "./NumericInput";
+
+type BatchForm = {
+  levelDurationMinutes: number;
+  firstSmallBlind: number;
+  firstBigBlind: number;
+  levelCount: number;
+  breakEveryLevels: number;
+  breakDurationMinutes: number;
+};
 
 export function SettingsScreen() {
   const {
@@ -23,7 +36,7 @@ export function SettingsScreen() {
 
   const { t } = useI18n();
 
-  const [batch, setBatch] = useState({
+  const [batch, setBatch] = useState<BatchForm>({
     levelDurationMinutes: generatorDefaults.levelDurationMinutes,
     firstSmallBlind: generatorDefaults.firstSmallBlind,
     firstBigBlind: generatorDefaults.firstBigBlind,
@@ -32,7 +45,16 @@ export function SettingsScreen() {
     breakDurationMinutes: generatorDefaults.breakDurationMinutes,
   });
 
+  const patchBatch = (patch: Partial<BatchForm>) => {
+    setBatch((b) => ({ ...b, ...patch }));
+  };
+
   const handleGenerate = () => {
+    if (!validateBlindPair(batch.firstSmallBlind, batch.firstBigBlind)) {
+      window.alert(t("invalidBlinds"));
+      return;
+    }
+
     const options: BatchGeneratorOptions = {
       levelDurationMinutes: batch.levelDurationMinutes,
       firstSmallBlind: batch.firstSmallBlind,
@@ -41,6 +63,7 @@ export function SettingsScreen() {
       breakEveryLevels: batch.breakEveryLevels,
       breakDurationMinutes: batch.breakDurationMinutes,
     };
+
     if (window.confirm(t("confirmReplaceStructure"))) {
       generateFromBatch(options, true);
       setGeneratorDefaults({
@@ -94,86 +117,54 @@ export function SettingsScreen() {
         <div className="form-grid">
           <label>
             {t("levelMin")}
-            <input
-              type="number"
-              min={1}
+            <NumericInput
               value={batch.levelDurationMinutes}
-              onChange={(e) =>
-                setBatch((b) => ({
-                  ...b,
-                  levelDurationMinutes: Number(e.target.value) || 1,
-                }))
+              min={1}
+              onCommit={(levelDurationMinutes) =>
+                patchBatch({ levelDurationMinutes })
               }
             />
           </label>
           <label>
             {t("firstSb")}
-            <input
-              type="number"
-              min={1}
+            <NumericInput
               value={batch.firstSmallBlind}
-              onChange={(e) =>
-                setBatch((b) => ({
-                  ...b,
-                  firstSmallBlind: Number(e.target.value) || 1,
-                }))
-              }
+              min={1}
+              onCommit={(firstSmallBlind) => patchBatch({ firstSmallBlind })}
             />
           </label>
           <label>
             {t("firstBb")}
-            <input
-              type="number"
-              min={1}
+            <NumericInput
               value={batch.firstBigBlind}
-              onChange={(e) =>
-                setBatch((b) => ({
-                  ...b,
-                  firstBigBlind: Number(e.target.value) || 1,
-                }))
-              }
+              min={1}
+              onCommit={(firstBigBlind) => patchBatch({ firstBigBlind })}
             />
           </label>
           <label>
             {t("levels")}
-            <input
-              type="number"
+            <NumericInput
+              value={batch.levelCount}
               min={1}
               max={50}
-              value={batch.levelCount}
-              onChange={(e) =>
-                setBatch((b) => ({
-                  ...b,
-                  levelCount: Number(e.target.value) || 1,
-                }))
-              }
+              onCommit={(levelCount) => patchBatch({ levelCount })}
             />
           </label>
           <label>
             {t("breakEvery")}
-            <input
-              type="number"
-              min={0}
+            <NumericInput
               value={batch.breakEveryLevels}
-              onChange={(e) =>
-                setBatch((b) => ({
-                  ...b,
-                  breakEveryLevels: Number(e.target.value),
-                }))
-              }
+              min={0}
+              onCommit={(breakEveryLevels) => patchBatch({ breakEveryLevels })}
             />
           </label>
           <label>
             {t("breakMin")}
-            <input
-              type="number"
-              min={1}
+            <NumericInput
               value={batch.breakDurationMinutes}
-              onChange={(e) =>
-                setBatch((b) => ({
-                  ...b,
-                  breakDurationMinutes: Number(e.target.value) || 1,
-                }))
+              min={1}
+              onCommit={(breakDurationMinutes) =>
+                patchBatch({ breakDurationMinutes })
               }
             />
           </label>
@@ -271,30 +262,22 @@ function StructureRow({
       </td>
       <td>{segment.type === "level" ? t("typeLevel") : t("typeBreak")}</td>
       <td>
-        <input
-          type="number"
-          min={1}
+        <NumericInput
           className="table-input"
           value={segment.durationMinutes}
-          onChange={(e) =>
-            onUpdate(segment.id, {
-              durationMinutes: Number(e.target.value) || 1,
-            })
+          min={1}
+          onCommit={(durationMinutes) =>
+            onUpdate(segment.id, { durationMinutes })
           }
         />
       </td>
       <td>
         {segment.type === "level" ? (
-          <input
-            type="number"
-            min={1}
+          <NumericInput
             className="table-input"
             value={segment.smallBlind}
-            onChange={(e) =>
-              onUpdate(segment.id, {
-                smallBlind: Number(e.target.value) || 1,
-              })
-            }
+            min={1}
+            onCommit={(smallBlind) => onUpdate(segment.id, { smallBlind })}
           />
         ) : (
           "—"
@@ -302,16 +285,11 @@ function StructureRow({
       </td>
       <td>
         {segment.type === "level" ? (
-          <input
-            type="number"
-            min={1}
+          <NumericInput
             className="table-input"
             value={segment.bigBlind}
-            onChange={(e) =>
-              onUpdate(segment.id, {
-                bigBlind: Number(e.target.value) || 1,
-              })
-            }
+            min={1}
+            onCommit={(bigBlind) => onUpdate(segment.id, { bigBlind })}
           />
         ) : (
           <input

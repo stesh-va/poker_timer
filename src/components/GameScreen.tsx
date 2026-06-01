@@ -79,9 +79,10 @@ export function GameScreen() {
     <div className="game-screen">
       <header className="game-header">
         <div className="game-header__left">
+          <span className="app-brand">{t("appTitle")}</span>
           <button
             type="button"
-            className="btn btn-ghost"
+            className="btn btn-ghost btn-settings"
             onClick={() => setView("settings")}
           >
             {t("settings")}
@@ -114,18 +115,18 @@ export function GameScreen() {
         )}
 
         <div className="blinds-row">
-          <div className="blinds-card">
+          <div className="blinds-card blinds-card--current">
             <span className="blinds-label">{t("current")}</span>
             <span className="blinds-value">{currentBlinds}</span>
           </div>
-          <div className="blinds-card blinds-card--muted">
+          <div className="blinds-card blinds-card--next">
             <span className="blinds-label">{t("next")}</span>
             <span className="blinds-value">{nextBlinds}</span>
           </div>
         </div>
 
         <div className="controls">
-          <button type="button" className="btn btn-primary" onClick={primaryAction}>
+          <button type="button" className="btn btn-primary btn-lg" onClick={primaryAction}>
             {primaryLabel}
           </button>
           {!isIdle && (

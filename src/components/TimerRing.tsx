@@ -1,7 +1,7 @@
 import { formatTime } from "../utils/segments";
 
-const SIZE = 280;
-const STROKE = 10;
+const SIZE = 320;
+const STROKE = 12;
 const RADIUS = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 

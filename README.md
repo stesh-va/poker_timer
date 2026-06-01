@@ -42,11 +42,13 @@ npm run dev
 
 https://github.com/stesh-va/poker_timer
 
-### 2. Включить GitHub Pages
+### 2. Включить GitHub Pages (обязательно)
 
-1. **Settings** → **Pages**
-2. **Build and deployment** → Source: **GitHub Actions**
-3. После push в `main` workflow соберёт проект и выложит `dist/`
+1. Откройте https://github.com/stesh-va/poker_timer/settings/pages  
+2. В блоке **Build and deployment** → **Source** выберите **GitHub Actions** (не «Deploy from a branch»).  
+3. Если Actions упал с красным крестом: **Actions** → откройте run → **Re-run all jobs**.
+
+Без шага 2 job `deploy` падает: сборка (`build`) зелёная, публикация (`deploy`) — нет.
 
 Сайт: **https://stesh-va.github.io/poker_timer/**
 

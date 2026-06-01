@@ -1,5 +1,7 @@
 export const en = {
+  appTitle: "Poker Timer",
   language: "Language",
+  invalidBlinds: "Big blind must be greater than or equal to small blind.",
   langRu: "Русский",
   langEn: "English",
 

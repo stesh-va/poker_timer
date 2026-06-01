@@ -1,7 +1,9 @@
 import type { TranslationKey } from "./en";
 
 export const ru: Record<TranslationKey, string> = {
+  appTitle: "Покер-таймер",
   language: "Язык",
+  invalidBlinds: "Большой блайнд должен быть не меньше малого.",
   langRu: "Русский",
   langEn: "English",
 

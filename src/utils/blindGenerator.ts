@@ -19,6 +19,18 @@ function roundToNice(value: number): number {
   return NICE_STEPS[NICE_STEPS.length - 1];
 }
 
+/** Next chip value strictly greater than current (fixes 5/10 stalling at 5/10). */
+function nextNiceAbove(current: number, multiplier: number): number {
+  const target = current * multiplier;
+  for (const step of NICE_STEPS) {
+    if (step > current && step >= target - 0.001) {
+      return step;
+    }
+  }
+  const fallback = roundToNice(target);
+  return fallback > current ? fallback : current + 1;
+}
+
 /** Gentler ramp: ~25% early, ~33% mid, ~40% later — no full double on first jumps. */
 function blindMultiplier(levelIndex: number): number {
   if (levelIndex <= 2) return 1.25;
@@ -32,14 +44,20 @@ function nextBlindPair(sb: number, bb: number, levelIndex: number): {
   bigBlind: number;
 } {
   const multiplier = blindMultiplier(levelIndex);
-  let nextSb = roundToNice(sb * multiplier);
-  let nextBb = roundToNice(bb * multiplier);
+  let nextSb = nextNiceAbove(sb, multiplier);
+  let nextBb = nextNiceAbove(bb, multiplier);
 
-  if (nextSb <= sb) nextSb = roundToNice(sb * 1.25);
-  if (nextBb <= bb) nextBb = roundToNice(bb * 1.25);
-  if (nextBb < nextSb * 2) nextBb = nextSb * 2;
+  if (nextBb < nextSb * 2) {
+    const minBb = nextSb * 2;
+    nextBb =
+      NICE_STEPS.find((s) => s >= minBb) ?? roundToNice(minBb);
+  }
 
   return { smallBlind: nextSb, bigBlind: nextBb };
+}
+
+export function validateBlindPair(sb: number, bb: number): boolean {
+  return sb >= 1 && bb >= 1 && bb >= sb;
 }
 
 export function generateStructure(options: BatchGeneratorOptions): Segment[] {

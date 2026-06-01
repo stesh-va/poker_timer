@@ -35,6 +35,9 @@ export const en = {
 
   hotkeys: "Space — pause · ← → — previous / next segment · F — fullscreen",
   hotkeysShort: "Space · ← → · F",
+  mobileTouchHint: "Tap buttons below to change level",
+  prevLevel: "Previous",
+  nextLevel: "Next",
 
   backToGame: "← Back to game",
   timerIdle: "Timer idle",

@@ -103,7 +103,11 @@ export function SettingsScreen() {
   return (
     <div className="settings-screen">
       <header className="settings-header">
-        <button type="button" className="btn btn-ghost" onClick={() => setView("game")}>
+        <button
+          type="button"
+          className="btn btn-ghost btn-touch"
+          onClick={() => setView("game")}
+        >
           {t("backToGame")}
         </button>
         <div className="settings-header__right">
@@ -258,12 +262,14 @@ function StructureRow({
 
   return (
     <tr className={isCurrent ? "row-current" : undefined}>
-      <td>
+      <td data-label={t("colNumber")}>
         {index + 1}
         {isCurrent && <span className="current-badge">{t("live")}</span>}
       </td>
-      <td>{segment.type === "level" ? t("typeLevel") : t("typeBreak")}</td>
-      <td>
+      <td data-label={t("colType")}>
+        {segment.type === "level" ? t("typeLevel") : t("typeBreak")}
+      </td>
+      <td data-label={t("colMin")}>
         <NumericInput
           className="table-input"
           value={segment.durationMinutes}
@@ -273,7 +279,7 @@ function StructureRow({
           }
         />
       </td>
-      <td>
+      <td data-label={t("colSb")}>
         {segment.type === "level" ? (
           <NumericInput
             className="table-input"
@@ -285,7 +291,7 @@ function StructureRow({
           "—"
         )}
       </td>
-      <td>
+      <td data-label={t("colBbLabel")}>
         {segment.type === "level" ? (
           <NumericInput
             className="table-input"
@@ -306,7 +312,7 @@ function StructureRow({
           />
         )}
       </td>
-      <td className="row-actions">
+      <td className="row-actions" data-label={t("colActions")}>
         <button
           type="button"
           className="btn-icon"

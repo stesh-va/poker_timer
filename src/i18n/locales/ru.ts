@@ -38,6 +38,9 @@ export const ru: Record<TranslationKey, string> = {
   hotkeys:
     "Пробел — пауза · ← → — предыдущий / следующий сегмент · F — полный экран",
   hotkeysShort: "Пробел · ← → · F",
+  mobileTouchHint: "Кнопки ниже — смена уровня",
+  prevLevel: "Назад",
+  nextLevel: "Далее",
 
   backToGame: "← К игре",
   timerIdle: "Таймер не запущен",

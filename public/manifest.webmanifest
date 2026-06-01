@@ -1,0 +1,11 @@
+{
+  "name": "Poker Timer",
+  "short_name": "Poker Timer",
+  "description": "Tournament blind timer",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0e14",
+  "theme_color": "#0a0e14",
+  "orientation": "any",
+  "lang": "ru"
+}

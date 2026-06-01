@@ -131,16 +131,44 @@ export function GameScreen() {
           </div>
         </div>
 
+        <div className="segment-nav segment-nav--mobile">
+          <button
+            type="button"
+            className="btn btn-secondary btn-touch"
+            onClick={prevSegment}
+            aria-label={t("prevLevel")}
+          >
+            ← {t("prevLevel")}
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary btn-touch"
+            onClick={nextSegment}
+            aria-label={t("nextLevel")}
+          >
+            {t("nextLevel")} →
+          </button>
+        </div>
+
         <div className="controls">
-          <button type="button" className="btn btn-primary" onClick={mainAction}>
+          <button
+            type="button"
+            className="btn btn-primary btn-touch"
+            onClick={mainAction}
+          >
             {mainLabel}
           </button>
-          <button type="button" className="btn btn-secondary" onClick={handleReset}>
+          <button
+            type="button"
+            className="btn btn-secondary btn-touch"
+            onClick={handleReset}
+          >
             {t("reset")}
           </button>
         </div>
 
-        <p className="hotkeys-hint">{t("hotkeysShort")}</p>
+        <p className="hotkeys-hint hotkeys-hint--desktop">{t("hotkeysShort")}</p>
+        <p className="hotkeys-hint hotkeys-hint--mobile">{t("mobileTouchHint")}</p>
       </main>
     </div>
   );

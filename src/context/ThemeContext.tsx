@@ -35,6 +35,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute(
+        "content",
+        theme === "light" ? "#f4f6f9" : "#0a0e14",
+      );
+    }
   }, [theme]);
 
   const setTheme = useCallback((next: Theme) => {

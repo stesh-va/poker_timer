@@ -28,8 +28,6 @@ export function TimerRing({
       <svg
         className="timer-ring__svg"
         viewBox={`0 0 ${SIZE} ${SIZE}`}
-        width={SIZE}
-        height={SIZE}
         role="img"
         aria-label={formatTime(remainingMs)}
       >
